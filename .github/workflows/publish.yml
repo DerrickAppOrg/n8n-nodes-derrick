@@ -1,7 +1,9 @@
 name: Publish to npm
 
-# n8n's community node verification guidelines ask that packages be published
-# from a GitHub Action with provenance. Publishing is triggered by a release.
+# n8n's community node verification only accepts packages published from a
+# GitHub Action with provenance. Publishing is triggered by a release.
+# Auth: trusted publishing (OIDC) when configured on npm, otherwise NPM_TOKEN.
+# npm tries OIDC first and falls back to the token. See PUBLISHING.md.
 on:
   release:
     types: [published]
@@ -9,7 +11,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # required for npm provenance
+  id-token: write # OIDC for trusted publishing and provenance
 
 jobs:
   publish:
@@ -19,8 +21,21 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22.x'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+
+      # Trusted publishing needs npm >= 11.5.1.
+      - run: npm install -g npm@latest
+
+      - name: Check release tag matches package.json version
+        if: github.event_name == 'release'
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          TAG="${{ github.event.release.tag_name }}"
+          if [ "$PKG" != "$TAG" ]; then
+            echo "::error::Release tag $TAG does not match package.json version $PKG"
+            exit 1
+          fi
 
       - run: npm ci
 
