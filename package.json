@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-derrick",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n node for Derrick: find work emails and phone numbers, enrich LinkedIn profiles and companies, detect tech stacks, and find lookalike companies.",
   "keywords": [
     "n8n-community-node-package",
