@@ -79,7 +79,7 @@ export class Derrick implements INodeType {
 						value: 'findPhone',
 						action: 'Find a mobile phone',
 						description:
-							'Find a mobile phone number from a LinkedIn profile URL. Charged per result found, 150 credits. Filter your list before running this one.',
+							'Find a mobile phone number from a LinkedIn profile URL. Charged per result found, 200 credits. Filter your list before running this one.',
 						routing: { request: { method: 'POST', url: '/find_phone' } },
 					},
 					{
@@ -136,7 +136,7 @@ export class Derrick implements INodeType {
 						value: 'findSimilar',
 						action: 'Find similar companies',
 						description:
-							'Find companies similar to a reference LinkedIn company. Charged per call, 1 credit.',
+							'Find companies similar to a reference LinkedIn company. Charged 1 credit per company returned.',
 						routing: { request: { method: 'POST', url: '/find_similar_companies' } },
 					},
 					{
