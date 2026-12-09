@@ -2,8 +2,7 @@ name: Publish to npm
 
 # n8n's community node verification only accepts packages published from a
 # GitHub Action with provenance. Publishing is triggered by a release.
-# Auth: trusted publishing (OIDC) when configured on npm, otherwise NPM_TOKEN.
-# npm tries OIDC first and falls back to the token. See PUBLISHING.md.
+# Auth: trusted publishing (OIDC). See PUBLISHING.md.
 on:
   release:
     types: [published]
@@ -39,10 +38,5 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run lint
-
-      - run: npm run build
-
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # n8n-node release: in CI it lints, builds, then runs npm publish with provenance.
+      - run: npm run release
