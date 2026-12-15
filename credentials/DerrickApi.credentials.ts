@@ -22,7 +22,7 @@ export class DerrickApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Your Derrick API key. Open Google Sheets, then the Derrick menu, then the burger icon, then API. API access requires a Standard plan or above.',
+				'Your Derrick API key, available in the Derrick web app and in the Derrick menu of Google Sheets. API access requires the Plus plan or above.',
 		},
 	];
 
