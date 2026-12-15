@@ -1,5 +1,6 @@
 import {
 	IAuthenticateGeneric,
+	Icon,
 	ICredentialTestRequest,
 	ICredentialType,
 	INodeProperties,
@@ -10,7 +11,8 @@ export class DerrickApi implements ICredentialType {
 
 	displayName = 'Derrick API';
 
-	// eslint-disable-next-line n8n-nodes-base/cred-class-field-documentation-url-miscased
+	icon: Icon = { light: 'file:../icons/derrick.svg', dark: 'file:../icons/derrick.dark.svg' };
+
 	documentationUrl = 'https://derrick-app.com/mcp';
 
 	properties: INodeProperties[] = [

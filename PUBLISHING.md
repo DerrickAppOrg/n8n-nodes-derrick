@@ -24,7 +24,9 @@ Trusted publishing can only be configured on a package that already exists, so t
 
 ## Later releases
 
-Bump `version` in `package.json` in a PR, merge, then `gh release create vX.Y.Z`.
+Bump `version` in `package.json` in a PR, merge, then `gh release create vX.Y.Z`. The workflow runs `npm run release` (`n8n-node release`): in CI it lints, builds and publishes with provenance. `npm publish` run by hand is blocked by `n8n-node prerelease`.
+
+Tooling comes from n8n's own CLI (`@n8n/node-cli`): `npm run dev` starts a local n8n with the node loaded, `npm run lint` runs n8n's community-node rules (the same ones the verification checks).
 
 ## n8n verification
 

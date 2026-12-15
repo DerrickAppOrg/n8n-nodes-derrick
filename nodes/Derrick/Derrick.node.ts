@@ -1,4 +1,4 @@
-import { INodeType, INodeTypeDescription } from 'n8n-workflow';
+import { INodeType, INodeTypeDescription, NodeConnectionTypes } from 'n8n-workflow';
 
 // Four operations read LinkedIn through the account's own session, kept alive by
 // the Derrick Chrome extension. Verified against the API: when the session is
@@ -11,7 +11,7 @@ export class Derrick implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Derrick',
 		name: 'derrick',
-		icon: 'file:derrick.svg',
+		icon: { light: 'file:../../icons/derrick.svg', dark: 'file:../../icons/derrick.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -20,8 +20,8 @@ export class Derrick implements INodeType {
 			name: 'Derrick',
 		},
 		usableAsTool: true,
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
 				name: 'derrickApi',

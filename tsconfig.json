@@ -4,7 +4,11 @@
     "module": "commonjs",
     "moduleResolution": "node",
     "target": "es2019",
-    "lib": ["es2019", "es2020", "es2022.error"],
+    "lib": [
+      "es2019",
+      "es2020",
+      "es2022.error"
+    ],
     "removeComments": true,
     "useUnknownInCatchVariables": false,
     "forceConsistentCasingInFileNames": true,
@@ -16,13 +20,15 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "incremental": true,
-    "tsBuildInfoFile": "./.tsbuildinfo",
     "declaration": true,
     "sourceMap": true,
     "skipLibCheck": true,
-    "outDir": "./dist/",
-    "useDefineForClassFields": false
+    "outDir": "./dist/"
   },
-  "include": ["credentials/**/*", "nodes/**/*"],
-  "exclude": ["**/*.spec.ts"]
+  "include": [
+    "credentials/**/*",
+    "nodes/**/*",
+    "nodes/**/*.json",
+    "package.json"
+  ]
 }
