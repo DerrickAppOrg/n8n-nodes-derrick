@@ -22,7 +22,7 @@ npm install n8n-nodes-derrick
 
 You need a Derrick API key. Sign in to the Derrick web app and open **API & MCP**.
 
-API access requires a Derrick account on the Plus plan or above.
+API access is included in every Derrick plan, the free plan included.
 
 In n8n, create a **Derrick API** credential and paste the key. The credential test calls the account endpoint, so a wrong key is caught immediately.
 
@@ -34,16 +34,16 @@ In n8n, create a **Derrick API** credential and paste the key. The credential te
 |---|---|---|
 | Find Work Email | Verified work email from a full name and a company | 5, per result found |
 | Find Mobile Phone | Mobile phone from a LinkedIn profile URL | 200, per result found |
-| Find LinkedIn Profile | LinkedIn profile URL from a name, optionally narrowed by company | 1, per call |
-| Enrich LinkedIn Profile | Full profile data from a LinkedIn URL | 1, per call |
-| Get Follower Count | Followers and connections of a LinkedIn profile | 1, per call |
+| Find LinkedIn Profile | LinkedIn profile URL from a name, optionally narrowed by company | 1, per result found |
+| Enrich LinkedIn Profile | Full profile data from a LinkedIn URL | 1, per result found |
+| Get Follower Count | Followers and connections of a LinkedIn profile | 1, per result found |
 
 ### Company
 
 | Operation | What it does | Credits |
 |---|---|---|
-| Find LinkedIn Company | LinkedIn company page from a company name | 1, per call |
-| Enrich LinkedIn Company | Company data from a name, domain or LinkedIn URL | 1, per call |
+| Find LinkedIn Company | LinkedIn company page from a company name | 1, per result found |
+| Enrich LinkedIn Company | Company data from a name, domain or LinkedIn URL | 1, per result found |
 | Find Similar Companies | Lookalikes of a given LinkedIn company | 1, per company returned |
 | Find Tech Stack | Technologies used on a website | 2, per call |
 

@@ -62,7 +62,7 @@ export class Derrick implements INodeType {
 						value: 'enrichProfile',
 						action: 'Enrich a profile',
 						description:
-							'Enrich a LinkedIn profile with full data. Charged per call, 1 credit.' +
+							'Enrich a LinkedIn profile with full data. Charged per result found, 1 credit.' +
 							LINKEDIN_SESSION_NOTE,
 						routing: { request: { method: 'POST', url: '/enrich_profile' } },
 					},
@@ -71,7 +71,7 @@ export class Derrick implements INodeType {
 						value: 'findLinkedinProfile',
 						action: 'Find a profile',
 						description:
-							'Find a LinkedIn profile URL from a name, optionally narrowed by company. Charged per call, 1 credit.',
+							'Find a LinkedIn profile URL from a name, optionally narrowed by company. Charged per result found, 1 credit.',
 						routing: { request: { method: 'POST', url: '/search_linkedin_profile' } },
 					},
 					{
@@ -95,7 +95,7 @@ export class Derrick implements INodeType {
 						value: 'followerCount',
 						action: 'Get a follower count',
 						description:
-							'Get followers and connections of a LinkedIn profile. Charged per call, 1 credit.' +
+							'Get followers and connections of a LinkedIn profile. Charged per result found, 1 credit.' +
 							LINKEDIN_SESSION_NOTE,
 						routing: {
 							request: { method: 'POST', url: '/linkedin_profile_followers_count' },
@@ -118,7 +118,7 @@ export class Derrick implements INodeType {
 						value: 'enrichCompany',
 						action: 'Enrich a company',
 						description:
-							'Enrich a company with its LinkedIn data. Charged per call, 1 credit.' +
+							'Enrich a company with its LinkedIn data. Charged per result found, 1 credit.' +
 							LINKEDIN_SESSION_NOTE,
 						routing: { request: { method: 'POST', url: '/enrich_companies' } },
 					},
@@ -127,7 +127,7 @@ export class Derrick implements INodeType {
 						value: 'findCompany',
 						action: 'Find a company',
 						description:
-							'Find a LinkedIn company page from a company name. Charged per call, 1 credit.' +
+							'Find a LinkedIn company page from a company name. Charged per result found, 1 credit.' +
 							LINKEDIN_SESSION_NOTE,
 						routing: { request: { method: 'POST', url: '/search_companies' } },
 					},
