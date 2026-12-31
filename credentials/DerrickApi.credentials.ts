@@ -24,7 +24,7 @@ export class DerrickApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Your Derrick API key. Sign in to the Derrick web app and open API & MCP. API access requires a Plus plan or above.',
+				'Your Derrick API key. Sign in to the Derrick web app and open API & MCP. API access is included in every plan, the free plan included.',
 		},
 	];
 
